@@ -1,0 +1,462 @@
+:root {
+  --bg: #0b1020;
+  --panel: rgba(255, 255, 255, 0.08);
+  --sheetTop: #efefef;
+  --sheetMain: #dcdcdc;
+  --ink: #0b0b0b;
+  --blue: #213a62;
+  --bullet: #8fb0e6;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background:
+    radial-gradient(
+      1200px 800px at 10% 10%,
+      rgba(255, 255, 255, 0.08),
+      transparent 60%
+    ),
+    radial-gradient(
+      900px 700px at 80% 20%,
+      rgba(255, 255, 255, 0.06),
+      transparent 50%
+    ),
+    var(--bg);
+  color: white;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(8px);
+}
+
+.topBarLeft {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.7);
+}
+.title {
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+.subtitle {
+  opacity: 0.8;
+  font-size: 13px;
+  margin-top: 2px;
+}
+
+.topBarRight {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.btn {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.12);
+  color: white;
+  padding: 8px 10px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+.btn.ghost {
+  background: transparent;
+}
+
+.stage {
+  position: relative;
+  flex: 1;
+  min-height: 560px;
+  overflow: hidden;
+}
+
+.sheet {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  border-radius: 0;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+  outline: 1px solid rgba(255, 255, 255, 0.12);
+  cursor: default;
+}
+
+/* CV layout */
+.header {
+  background: var(--sheetTop);
+  color: var(--ink);
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  padding: 28px 28px 14px;
+  gap: 10px;
+}
+.header:hover,
+.heroPhoto:hover,
+.heroRecherche:hover,
+.block:hover,
+.rightCol:hover,
+.expItem:hover {
+  outline: 2px solid rgba(255, 255, 255, 0.45);
+  outline-offset: -2px;
+}
+
+.name {
+  font-size: 48px;
+  font-weight: 800;
+  line-height: 1;
+}
+.surname {
+  font-size: 30px;
+  font-weight: 700;
+  margin-top: 10px;
+}
+.school {
+  margin-top: 10px;
+  font-size: 14px;
+}
+.degree {
+  margin-top: 6px;
+  font-size: 18px;
+}
+.rncp {
+  margin-top: 2px;
+  font-size: 18px;
+}
+
+.headerRight {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-top: 10px;
+}
+.contactRow {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  align-items: center;
+  gap: 12px;
+}
+.contactIcon {
+  width: 46px;
+  height: 46px;
+  border-radius: 999px;
+  background: #d8deea;
+  display: grid;
+  place-items: center;
+  color: #121212;
+  font-size: 24px;
+}
+.contactText {
+  font-size: 16px;
+}
+
+.container {
+  background-color: var(--sheetMain);;
+  height: 535px;
+  max-height: 535px;
+  display: flex;
+}
+
+.hero {
+  display: flex;
+}
+
+.left, .right {
+  height: 100%;
+  flex: 1;
+}
+
+.left {
+  display: flex;
+  flex-direction: column;
+}
+
+
+.heroPhoto {
+  background: #ffffff;
+  overflow: hidden;
+}
+.heroPhoto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.heroRecherche {
+  background: var(--blue);
+  color: white;
+  padding: 16px 18px;
+}
+.heroTitle {
+  font-size: 46px;
+  font-weight: 800;
+  text-align: center;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.heroQuote {
+  font-size: 15px;
+  font-style: italic;
+  line-height: 1.28;
+}
+
+.main {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  height: calc(1090px - 210px - 210px);
+  background: var(--sheetMain);
+  color: var(--ink);
+}
+
+.leftCol {
+  padding: 18px 16px 10px;
+}
+
+.leftCol {
+  padding: 18px 16px 10px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Les blocks ne doivent pas “grossir” en hauteur sauf celui qu’on choisit */
+.leftCol .block {
+  margin-bottom: 0; /* on gère avec gap */
+  flex: 0 0 auto;
+}
+
+.block {
+  padding: 10px 10px;
+  margin-bottom: 10px;
+}
+.blockTitle {
+  font-size: 28px;
+  font-weight: 800;
+  text-align: center;
+}
+.blockLine {
+  height: 4px;
+  width: 70%;
+  background: #0c0c0c;
+  margin: 6px auto 12px;
+}
+.list {
+  font-size: 17px;
+  font-weight: 700;
+  gap: 12px;
+  padding: 0 6px;
+}
+
+.diplomeRow {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 8px;
+  align-items: start;
+}
+.capIcon {
+  font-size: 28px;
+  margin-top: 4px;
+}
+.diplomeTitle {
+  font-size: 20px;
+}
+.year {
+  font-size: 14px;
+  font-weight: 800;
+}
+.diplomeSub {
+  font-size: 13px;
+  margin-top: 2px;
+}
+
+.langRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 2px 10px 10px;
+}
+.flag {
+  font-size: 30px;
+}
+.langText {
+  font-size: 22px;
+}
+
+.techGrid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px; /* au lieu de 14 */
+  padding: 8px 8px 0;
+}
+.tech {
+  display: grid;
+  place-items: center;
+  font-size: 34px; /* au lieu de 40 */
+  line-height: 1;
+}
+
+.rightCol {
+  padding: 18px 18px 10px;
+  position: relative;
+}
+
+.expHeader {
+  margin-bottom: 8px;
+}
+.expTitle {
+  font-size: 44px;
+  font-weight: 900;
+}
+.expLine {
+  height: 5px;
+  background: #0c0c0c;
+  width: 96%;
+  margin-top: 6px;
+}
+
+.timeline {
+  position: relative;
+  padding-left: 28px;
+  margin-top: 14px;
+}
+.timelineLine {
+  position: absolute;
+  left: 8px;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  background: #0c0c0c;
+  border-radius: 8px;
+}
+
+.expItem {
+  position: relative;
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: 10px;
+  padding: 10px 10px;
+  margin: 10px 0;
+}
+.expDot {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--sheetMain);
+  border: 5px solid #0c0c0c;
+  margin-top: 6px;
+}
+
+.expTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.expHeading {
+  font-size: 20px;
+}
+.expYear {
+  font-size: 16px;
+  font-weight: 800;
+}
+.expCompany {
+  font-size: 16px;
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+.expBadges {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.badge {
+  font-size: 12px;
+  font-weight: 900;
+  padding: 3px 6px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+.expList {
+  margin: 8px 0 0;
+  padding-left: 20px;
+}
+.expList li {
+  margin: 6px 0;
+  font-size: 14px;
+  line-height: 1.25;
+}
+.expList li::marker {
+  color: var(--bullet);
+  font-size: 18px;
+}
+
+.hint {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-size: 13px;
+  backdrop-filter: blur(10px);
+}
+
+.footerNote {
+  padding: 10px 16px 14px;
+  opacity: 0.75;
+  font-size: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+@media (max-width: 720px) {
+  .topBar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .topBarRight {
+    justify-content: flex-end;
+  }
+}
