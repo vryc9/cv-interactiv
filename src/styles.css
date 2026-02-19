@@ -139,6 +139,13 @@ body {
   outline-offset: -2px;
 }
 
+
+.headerLeft {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+}
+
 .name {
   font-size: 48px;
   font-weight: 800;
@@ -271,6 +278,7 @@ body {
   font-size: 28px;
   font-weight: 800;
   text-align: center;
+  color: var(--ink);
 }
 .blockLine {
   height: 4px;

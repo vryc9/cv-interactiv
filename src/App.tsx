@@ -4,7 +4,7 @@ import {
   FiMail,
   FiPhoneCall,
 } from 'react-icons/fi';
-import { FaLinkedinIn } from 'react-icons/fa';
+import { FaGithub, FaLinkedinIn } from 'react-icons/fa';
 import {
   SiAngular,
   SiCss3,
@@ -127,14 +127,6 @@ export default function App() {
     computeFit();
   };
 
-  const instructions = useMemo(
-    () =>
-      selected
-        ? 'Clique sur le fond ou appuie sur Échap pour revenir au CV complet.'
-        : 'Clique sur une section pour zoomer.',
-    [selected],
-  );
-
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onReset();
@@ -169,17 +161,10 @@ export default function App() {
               <div className="name">Volpato</div>
               <div className="surname">Enzo</div>
               <div className="school"><em>ESIEA - Agen</em></div>
-              <div className="degree"><strong>4e année Bachelor Développeur de logiciels web et mobile</strong></div>
-              <div className="rncp"><strong>(RNCP 31678)</strong></div>
+              <div className="degree"><strong>Numih France - Fullstack Developer</strong></div>
             </div>
 
             <div className="headerRight">
-              <div className="contactRow">
-                <div className="contactIcon">
-                  <FiPhoneCall />
-                </div>
-                <div className="contactText"><strong>07 82 95 04 67</strong></div>
-              </div>
               <div className="contactRow">
                 <div className="contactIcon">
                   <FiMail />
@@ -191,6 +176,12 @@ export default function App() {
                   <FaLinkedinIn />
                 </div>
                 <div className="contactText"><strong>Enzo Volpato</strong></div>
+              </div>
+              <div className="contactRow">
+                <div className="contactIcon">
+                  <FaGithub />
+                </div>
+                <div className="contactText"><strong>vryc9</strong></div>
               </div>
             </div>
           </div>
@@ -216,6 +207,7 @@ export default function App() {
             </div>
           </div>
 
+          {/* Container */}
           <div className='container' >
             <div className="left">
               <div
@@ -252,7 +244,73 @@ export default function App() {
                 </div>
               </div>
             </div>
-            <div className="right">droite</div>
+            <div className="right">
+              <div
+              className="rightCol"
+              ref={register('experiences')}
+              onClick={() => onClickSection('experiences')}
+            >
+              <div className="expHeader">
+                <div className="expTitle">Expériences</div>
+                <div className="expLine" />
+              </div>
+
+              {/* <div className="timeline">
+                <div className="timelineLine" />
+
+                <Experience
+                  id="exp-2024"
+                  register={register}
+                  onClickSection={onClickSection}
+                  year="2024 - 2025"
+                  title="Développement Application Web"
+                  stack={['A', 'TS', 'J', 'N']}
+                  company="Numih France - Toulouse"
+                  bullets={[
+                    "Développement sur la refonte d’une application historique de l’entreprise, permettant le suivi du parcours patient au sein d’un CHU",
+                    "Mise en place de tests automatisés, unitaires et E2E",
+                    "Utilisation d’une architecture en microservice",
+                  ]}
+                />
+
+                <Experience
+                  id="exp-2023-numih"
+                  register={register}
+                  onClickSection={onClickSection}
+                  year="2023"
+                  title="Développement Application Web"
+                  stack={['A', 'TS', 'J', 'S']}
+                  company="Numih France - Toulouse"
+                  bullets={[
+                    "Développpement d’un outil permettant le suivi automatisé de script SQL sur une application interne en y intégrant des tests unitaires",
+                    "Utilisation des webhooks Gitlab permettant l’automatisation de la récupération des scripts",
+                  ]}
+                />
+
+                <Experience
+                  id="exp-2023-labox"
+                  register={register}
+                  onClickSection={onClickSection}
+                  year="2023"
+                  title="Développement Application Web"
+                  stack={['A', 'TS', 'J', 'S']}
+                  company="Olivier Burban | La box à rôtir - Sables D'Olonne"
+                  bullets={["Conception d’une application Web pour faire un suivi de dossiers clients."]}
+                />
+
+                <Experience
+                  id="exp-2022-windows"
+                  register={register}
+                  onClickSection={onClickSection}
+                  year="2022"
+                  title="Développement Application Windows"
+                  stack={['C', 'WPF']}
+                  company="Lycée Professionnel Norman Foster - Lomagne"
+                  bullets={["Élaboration d’une application Windows pour faire la gestion des compétences des élèves d’un lycée professionnel."]}
+                />
+              </div> */}
+            </div>
+            </div>
           </div>
 
 
